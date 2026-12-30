@@ -39,8 +39,6 @@ public class Main {
 
         Display display = new Display(gson);
         display.show();
-        //SwingUtilities.invokeLater(() -> new Display(gson));
         RestrictionManager.restrictionSystem(gson);
-
     }
 }
