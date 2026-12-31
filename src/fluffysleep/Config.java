@@ -21,17 +21,13 @@ public class Config {
     private LocalTime wakeup;
     private String INTERFACE_TYPE; // or "eth0", "wlan0", etc. // Wi-Fi, Ethernet
     private String disabledInterface;
-    private String countdownMessage;
-    private LocalDate countdownEnd;
 
-    public Config(boolean autoStart, LocalTime bedtime, LocalTime wakeup, String INTERFACE_TYPE, String disabledInterface, String countdownMessage, LocalDate countdownEnd) {
+    public Config(boolean autoStart, LocalTime bedtime, LocalTime wakeup, String INTERFACE_TYPE, String disabledInterface) {
         this.autoStart = autoStart;
         this.bedtime = bedtime;
         this.wakeup = wakeup;
         this.INTERFACE_TYPE = INTERFACE_TYPE;
         this.disabledInterface = disabledInterface;
-        this.countdownMessage = countdownMessage;
-        this.countdownEnd = countdownEnd;
     }
 
     // Setters
@@ -51,14 +47,6 @@ public class Config {
 
     public void setDisabledInterface(String disabledInterface) { this.disabledInterface = disabledInterface; }
 
-    public void setCountdownEnd(LocalDate countdownEnd) {
-        this.countdownEnd = countdownEnd;
-    }
-
-    public void setCountdownMessage(String countdownMessage) {
-        this.countdownMessage = countdownMessage;
-    }
-
     // Getters
     public boolean isAutoStart() { return autoStart; }
 
@@ -76,17 +64,9 @@ public class Config {
 
     public String getDisabledInterface() { return disabledInterface; }
 
-    public LocalDate getCountdownEnd() {
-        return countdownEnd;
-    }
-
-    public String getCountdownMessage() {
-        return countdownMessage;
-    }
-
     @Override
     public String toString() {
-        return "AutoStart: " + autoStart + " bedtime: " + bedtime + " wakeup: " + wakeup + " INTERFACE_TYPE: " + INTERFACE_TYPE + "disabledInterface: " + disabledInterface + " countdownMessage: " + countdownMessage + " countdownEnd: " + countdownEnd;
+        return "AutoStart: " + autoStart + " bedtime: " + bedtime + " wakeup: " + wakeup + " INTERFACE_TYPE: " + INTERFACE_TYPE + "disabledInterface: " + disabledInterface;
     }
 
     public static String configFile = "config.json";
@@ -119,9 +99,7 @@ public class Config {
             LocalTime.of(23, 30),
             LocalTime.of(9, 0),
             "Ethernet",
-            "",
-            "Black Friday",
-            LocalDate.of(2026,11,27)
+            ""
     );
 
     // Check if config file exists and load file

@@ -189,46 +189,12 @@ public class Display {
             }
         });
 
-        // Countdown Days
-        JLabel countdownMessageLabel = createLabel("    Countdown message: ");
-        JTextField countdownMessageField = createTextField("Black Friday");
-        // Saved string is shown on start
-        String countdownStr = loadedConfig.getCountdownMessage();
-        if (countdownStr != null) {
-            countdownMessageField.setText(countdownStr);
-        }
-
-        JLabel countdownLabel = createLabel("    Countdown date: ");
-        JTextField countdownField = createTextField("2026-11-27");
-        LocalDate countdownEnd = loadedConfig.getCountdownEnd();
-        if (countdownEnd != null) { // pre-selects the last selection
-            countdownField.setText(countdownEnd.toString());
-        } else {
-            countdownField.setText("2026-11-27");
-        }
-
-        countdownField.addActionListener(e -> {
-            String input = countdownField.getText().trim();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-            try{
-                LocalDate validatedTime = LocalDate.parse(input, formatter);
-                LogColors.printInfo("Date set: " + validatedTime);
-            } catch (DateTimeException ex) {
-                countdownField.setText("yyyy-MM-dd format only!");
-                LogColors.printWarn("Invalid format. yyyy-MM-dd format only");
-            }
-        });
-
         formGroup.add(bedtimeLabel);
         formGroup.add(bedtimeField);
         formGroup.add(wakeupLabel);
         formGroup.add(wakeupField);
         formGroup.add(interfaceTypeLabel);
         formGroup.add(interfaceTypeList);
-        formGroup.add(countdownMessageLabel);
-        formGroup.add(countdownMessageField);
-        formGroup.add(countdownLabel);
-        formGroup.add(countdownField);
         mainPanel.add(formGroup, BorderLayout.NORTH);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 5));
@@ -259,24 +225,6 @@ public class Display {
                 LogColors.printWarn("Invalid format. 24-Hour HH:mm format only");
                 canSave = false;
             }
-            String input3 = countdownField.getText().trim();
-            formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-            try {
-                LocalDate validatedTime = LocalDate.parse(input3, formatter);
-                LogColors.printInfo("Date set: " + validatedTime);
-                loadedConfig.setCountdownEnd(validatedTime);
-            } catch (DateTimeException ex) {
-                countdownField.setText("yyyy-MM-dd format only!");
-                LogColors.printWarn("Invalid format. yyyy-MM-dd format only");
-                canSave = false;
-            }
-
-            if(countdownStr != null) {
-                String currentText = countdownMessageField.getText().trim();
-                loadedConfig.setCountdownMessage(currentText);
-                LogColors.printInfo("Countdown label set: " + currentText);
-            }
-
             // Actual save
             if (canSave){
                 String jsonOutput = gson.toJson(loadedConfig);
