@@ -41,7 +41,7 @@ public class Display {
 
     public Display(Gson gson) {
         frame = new JFrame(TITLE);
-        frame.setPreferredSize(new Dimension(364,364));
+        frame.setPreferredSize(new Dimension(364,264));
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setUndecorated(true);
@@ -117,7 +117,7 @@ public class Display {
         ));
 
         // Section Box
-        JPanel formGroup = new JPanel(new GridLayout(5, 2, 4, 3));
+        JPanel formGroup = new JPanel(new GridLayout(3, 2, 4, 3));
         formGroup.setBackground(Display.panelColor);
         TitledBorder groupBorder = BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(EtchedBorder.RAISED),
