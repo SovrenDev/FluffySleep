@@ -13,7 +13,7 @@ import java.time.LocalTime;
  * @author Sovren
  */
 public class Main {
-    public static final String version = "1.0.1";
+    public static final String version = "2.0.0";
     public static String username = System.getProperty("user.name");
 
     static void main() {

@@ -37,11 +37,9 @@ public class Display {
     public static final Color backgroundColor = new Color(0, 128, 128);
     public static final Color panelColor = new Color(174, 178, 188);
 
-    //public static ConfigWindow theConfigWindow = null;
-
     public Display(Gson gson) {
         frame = new JFrame(TITLE);
-        frame.setPreferredSize(new Dimension(364,264));
+        frame.setPreferredSize(new Dimension(364,394));
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setUndecorated(true);
@@ -99,7 +97,7 @@ public class Display {
         menuBar.addMouseMotionListener(dragAdapter);
         // </editor-fold>
 
-        Config loadedConfig = Config.loadFile(gson, new File(Config.configFile), true);
+        Config loadedConfig = Config.loadFile(gson, new File(Config.configFile), false);
 
         //<editor-fold desc="Main Panel">
         JPanel rootPanel = new JPanel(new BorderLayout(10, 10));
@@ -117,7 +115,7 @@ public class Display {
         ));
 
         // Section Box
-        JPanel formGroup = new JPanel(new GridLayout(3, 2, 4, 3));
+        JPanel formGroup = new JPanel(new GridBagLayout());
         formGroup.setBackground(Display.panelColor);
         TitledBorder groupBorder = BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(EtchedBorder.RAISED),
@@ -147,7 +145,6 @@ public class Display {
                 LogColors.printWarn("Invalid format. 24-Hour HH:mm format only");
             }
         });
-
 
         // Wake up config
         JLabel wakeupLabel = createLabel("    Wake-up:");
@@ -188,12 +185,46 @@ public class Display {
             }
         });
 
-        formGroup.add(bedtimeLabel);
-        formGroup.add(bedtimeField);
-        formGroup.add(wakeupLabel);
-        formGroup.add(wakeupField);
-        formGroup.add(interfaceTypeLabel);
-        formGroup.add(interfaceTypeList);
+        // Warn popup toggle
+        JLabel warnWindowToggleLabel = createLabel("    Warn popup: ");
+        Boolean[] warnWindowCheck = {true,false};
+
+        JList<Boolean> warnWindowToggleList = new JList<>(warnWindowCheck);
+        warnWindowToggleList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        warnWindowToggleList.setSelectedValue(loadedConfig.isWarnWindow(), true); // pre-selects the last selection
+
+        warnWindowToggleList.addListSelectionListener(e -> {
+            if(!e.getValueIsAdjusting()){
+                Boolean strWarnWindow = warnWindowToggleList.getSelectedValue();
+                if(strWarnWindow != null) {
+                    LogColors.printInfo("Selected: " + strWarnWindow);
+                    loadedConfig.setWarnWindow(strWarnWindow); // Temp save
+                }
+            }
+        });
+
+        // Warn popup location
+        JLabel warnWindowLocationLabel = createLabel("    Warn popup location:");
+        String[] warnWindowLocationCheck = {"TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT"};
+        JList<String> warnWindowLocationList = new JList<>(warnWindowLocationCheck);
+        warnWindowLocationList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        warnWindowLocationList.setSelectedValue(loadedConfig.getWarnWindowLocation(), true); // pre-selects the last selection
+
+        warnWindowLocationList.addListSelectionListener(e -> {
+            if(!e.getValueIsAdjusting()){
+                String strWindowLocation = warnWindowLocationList.getSelectedValue();
+                if(strWindowLocation != null) {
+                    LogColors.printInfo("Set warn window location to " + strWindowLocation);
+                    loadedConfig.setWarnWindowLocation(strWindowLocation); // Temp save
+                }
+            }
+        });
+
+        addFormRow(formGroup, 0, bedtimeLabel, bedtimeField);
+        addFormRow(formGroup, 1, wakeupLabel, wakeupField);
+        addFormRow(formGroup, 2, interfaceTypeLabel, interfaceTypeList);
+        addFormRow(formGroup, 3, warnWindowToggleLabel, warnWindowToggleList);
+        addFormRow(formGroup, 4, warnWindowLocationLabel, warnWindowLocationList);
         mainPanel.add(formGroup, BorderLayout.NORTH);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 5));
@@ -300,6 +331,26 @@ public class Display {
                 e.printStackTrace();
             }
         }, "socket-listener").start();
+    }
+
+    // Format for formGroup
+    private static void addFormRow(JPanel panel, int row, JComponent label, JComponent field) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridy = row;
+        gbc.insets = new Insets(4, 10, 4, 10); // Top, Left, Bottom, Right padding
+        gbc.anchor = GridBagConstraints.NORTHWEST; // Keep labels aligned with the top of their JLists
+
+        // Left column (Label)
+        gbc.gridx = 0;
+        gbc.weightx = 0.0;
+        gbc.fill = GridBagConstraints.NONE;
+        panel.add(label, gbc);
+
+        // Right column (Field / List)
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        panel.add(field, gbc);
     }
 
     private JLabel createLabel(String text) {
