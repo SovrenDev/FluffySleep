@@ -1,5 +1,9 @@
 package LogColors;
 
+/**
+ * date: 2026-09-27
+ * @author Sovren
+ */
 public class LogColors {
     // Uses ANSI-color codes
     // RESET is used at the end of a colored message.
